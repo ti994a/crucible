@@ -1,6 +1,7 @@
 ---
 inclusion: fileMatch
 fileMatchPattern: "**/*s3*,**/*storage*,**/*project*,**/*upload*,**/*file*"
+description: "S3 storage patterns, file naming conventions, read/write helpers, and CORS configuration"
 ---
 
 # S3 Storage Standards

@@ -1,81 +1,111 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: "**/*cdk*,**/*infra*,**/*stack*,**/cdk.json,**/bin/**"
+fileMatchPattern: "**/*cdk*,**/*infra*,**/*stack*,**/cdk.json,**/bin/**,**/Dockerfile*,**/docker*"
+description: "AWS CDK infrastructure definitions, ECS Fargate task config, IAM roles, and deployment"
 ---
 
-# Infrastructure as Code (AWS CDK)
+# Infrastructure (AWS CDK)
 
-## CDK Standards
+## Overview
 
-- Use **AWS CDK v2** with TypeScript
-- Single stack for simplicity (split later only if needed)
-- Use CDK constructs for all AWS resources — no raw CloudFormation
+Minimal infrastructure — no backend API server. Just the resources needed for:
+- Browser → AWS direct access (Cognito)
+- Long-running compute (ECS Fargate)
+- Data storage (S3)
+- Analytics (Glue → Athena → QuickSight)
 
-## Resources to Provision
+## AWS Resources
 
-### S3 Bucket
+| Resource | Purpose |
+|----------|---------|
+| S3 Bucket | Sole data store, versioning enabled, CORS for browser |
+| Cognito Identity Pool | Temporary AWS credentials for browser SPA |
+| ECS Cluster (Fargate) | Long-running generation/evaluation tasks |
+| ECR Repository | Docker image for Fargate tasks |
+| CloudWatch Log Group | Structured JSON logs from Fargate |
+| Glue Crawler | Crawl judged-scenarios/ for schema inference |
+| Athena Workgroup | SQL queries over judged scenario data |
+| QuickSight | Analytics dashboard |
+
+## S3 Bucket Configuration
+
 ```typescript
-const dataBucket = new s3.Bucket(this, "TruePositiveData", {
-  bucketName: `truepositive-data-${account}-${region}`,
-  versioned: true,                  // Critical: enables versioning for all artifacts
+const bucket = new s3.Bucket(this, "Data", {
+  versioned: true,
   encryption: s3.BucketEncryption.S3_MANAGED,
   blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
   removalPolicy: RemovalPolicy.RETAIN,
   cors: [{
-    allowedMethods: [s3.HttpMethods.GET, s3.HttpMethods.PUT, s3.HttpMethods.POST, s3.HttpMethods.DELETE],
-    allowedOrigins: ["*"],  // Tighten in production
+    allowedMethods: [HttpMethods.GET, HttpMethods.PUT, HttpMethods.POST, HttpMethods.DELETE, HttpMethods.HEAD],
+    allowedOrigins: ["http://localhost:5173"],  // Add production domain
     allowedHeaders: ["*"],
+    exposedHeaders: ["ETag", "x-amz-meta-*"],
   }],
 });
 ```
 
-### Backend Compute
-- **AWS Lambda** (for API handlers) or **ECS Fargate** (if long-running generation jobs exceed Lambda timeout)
-- Consider: scenario generation can take minutes for large batches — Lambda's 15-min max may work, but Fargate is safer for very large jobs
-- API Gateway (REST or HTTP API) fronting Lambda functions
+## ECS Fargate Task Definition
 
-### IAM Permissions
-- Backend needs: `s3:GetObject`, `s3:PutObject`, `s3:DeleteObject`, `s3:ListBucket` on the data bucket
-- Backend needs: `bedrock:InvokeModel`, `bedrock:Converse` on Bedrock
-- Backend needs: `bedrock:ListFoundationModels` for model discovery
-- Principle of least privilege — scope to specific bucket and model ARNs where possible
+```typescript
+const taskDef = new ecs.FargateTaskDefinition(this, "EvalTask", {
+  cpu: 1024,         // 1 vCPU
+  memoryLimitMiB: 4096,  // 4 GB
+});
 
-### Frontend Hosting
-- S3 + CloudFront for static SPA hosting
-- Or Amplify Hosting for simpler CI/CD
-
-## CDK Project Structure
-
-```
-infra/
-├── bin/
-│   └── app.ts              # CDK app entry point
-├── lib/
-│   └── truepositive-stack.ts  # Main stack
-├── cdk.json
-├── tsconfig.json
-└── package.json
+taskDef.addContainer("eval", {
+  image: ecs.ContainerImage.fromEcrRepository(repo),
+  logging: ecs.LogDrivers.awsLogs({ streamPrefix: "truepositive" }),
+  environment: {
+    S3_BUCKET: bucket.bucketName,
+    AWS_REGION: Stack.of(this).region,
+  },
+});
 ```
 
-## Environment Configuration
+## IAM Roles
 
-- Use CDK context or environment variables for:
-  - AWS account/region
-  - Bucket name prefix
-  - Allowed CORS origins
-  - Bedrock model access configuration
+### Cognito Auth Role (Browser)
+- `s3:GetObject`, `s3:PutObject`, `s3:DeleteObject`, `s3:ListBucket` on the data bucket
+- `ecs:RunTask` on the ECS cluster
+- `bedrock:ListFoundationModels`
+- `ecs:DescribeTasks` (to check if task started)
+
+### ECS Task Role (Fargate)
+- `s3:GetObject`, `s3:PutObject` on the data bucket
+- `bedrock:InvokeModel` (Converse API)
+- `logs:CreateLogStream`, `logs:PutLogEvents`
+
+## Fargate Task Invocation
+
+The browser triggers Fargate tasks by calling ECS RunTask directly:
+
+```typescript
+import { ECSClient, RunTaskCommand } from "@aws-sdk/client-ecs";
+
+await ecs.send(new RunTaskCommand({
+  cluster: "truepositive",
+  taskDefinition: "truepositive-eval",
+  launchType: "FARGATE",
+  networkConfiguration: { awsvpcConfiguration: { subnets: [...], assignPublicIp: "ENABLED" } },
+  overrides: {
+    containerOverrides: [{
+      name: "eval",
+      environment: [
+        { name: "JOB_TYPE", value: "evaluate" },
+        { name: "PROJECT_SLUG", value: projectSlug },
+        { name: "JOB_ID", value: jobId },
+        { name: "BATCH_ID", value: batchId },
+      ],
+    }],
+  },
+}));
+```
 
 ## Deployment
 
 ```bash
-npx cdk synth     # Generate CloudFormation template
+cd infra
+npx cdk synth     # Validate
 npx cdk diff      # Preview changes
-npx cdk deploy    # Deploy to AWS
+npx cdk deploy    # Deploy
 ```
-
-## Cost Considerations
-
-- S3: minimal cost (storage + requests)
-- Bedrock: primary cost driver — per-token pricing for generation and evaluation
-- Lambda: pay-per-invocation, cost-effective for moderate usage
-- No RDS/DynamoDB costs — by design

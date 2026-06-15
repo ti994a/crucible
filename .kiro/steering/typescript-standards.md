@@ -1,6 +1,7 @@
 ---
 inclusion: fileMatch
 fileMatchPattern: "**/*.ts,**/*.tsx"
+description: "TypeScript coding conventions, naming rules, zod validation, and error handling patterns"
 ---
 
 # TypeScript Coding Standards
@@ -9,56 +10,21 @@ fileMatchPattern: "**/*.ts,**/*.tsx"
 
 - Write simple, readable code. Avoid unnecessary abstractions.
 - Prefer explicit types over `any`. Use `unknown` when the type is truly unknown.
-- Use `interface` for object shapes, `type` for unions/intersections/mapped types.
+- Use `interface` for object shapes, `type` for unions/intersections.
 - Prefer `const` over `let`. Never use `var`.
 - Use early returns to reduce nesting.
 
-## Project Structure
+## Naming Conventions
 
-```
-src/
-├── api/              # API route handlers
-├── services/         # Business logic (generator, evaluator, scorer)
-├── lib/              # Shared utilities (s3, bedrock clients, validation)
-├── types/            # Shared type definitions
-└── ui/               # React frontend (if monorepo)
-```
-
-## Async Patterns
-
-- Always use `async/await` over raw promises
-- Use `Promise.allSettled` for parallel operations where partial failure is acceptable
-- Use a concurrency limiter (p-limit or custom semaphore) for batch operations
-
-```typescript
-import pLimit from "p-limit";
-
-const limit = pLimit(5); // 5 concurrent operations
-const results = await Promise.allSettled(
-  scenarios.map(s => limit(() => invokeModel(s)))
-);
-```
-
-## Error Handling
-
-- Define domain-specific error classes
-- Never swallow errors silently — always log or propagate
-- Use structured error responses with consistent shape
-
-```typescript
-class ScenarioValidationError extends Error {
-  constructor(public readonly scenarioId: string, message: string) {
-    super(`Scenario ${scenarioId}: ${message}`);
-    this.name = "ScenarioValidationError";
-  }
-}
-```
+- Files: `kebab-case.ts` (e.g., `file-tree.tsx`)
+- Interfaces/Types: `PascalCase` (e.g., `ProjectConfig`)
+- Variables/Functions: `camelCase` (e.g., `readJsonFromS3`)
+- Constants: `UPPER_SNAKE_CASE` for true constants
+- S3 keys and JSON fields: `kebab-case` (e.g., `scenario-id`, `is-compliant`)
 
 ## JSON Schema Validation
 
-- Use `zod` for runtime schema validation of JSON files read from S3
-- Define schemas alongside type definitions
-- Validate at system boundaries (reading from S3, receiving API requests)
+Use `zod` for runtime validation at system boundaries:
 
 ```typescript
 import { z } from "zod";
@@ -73,25 +39,18 @@ const ScenarioSchema = z.object({
 type Scenario = z.infer<typeof ScenarioSchema>;
 ```
 
-## Naming Conventions
+## Error Handling
 
-- Files: `kebab-case.ts` (e.g., `scenario-generator.ts`)
-- Interfaces/Types: `PascalCase` (e.g., `ScenarioSchema`)
-- Variables/Functions: `camelCase` (e.g., `generateScenarios`)
-- Constants: `UPPER_SNAKE_CASE` for true constants, `camelCase` for configuration objects
-- S3 keys and JSON field names: `kebab-case` (e.g., `scenario-id`, `is-compliant`)
-
-## Testing
-
-- Use Jest or Vitest for unit tests
-- Test file co-located: `foo.ts` → `foo.test.ts`
-- Mock S3 and Bedrock clients in unit tests
-- Use integration tests for the full S3 → Bedrock → S3 workflow
+- Never swallow errors silently
+- Display user-friendly error messages in the UI
+- Log technical details to console in development
+- Use error boundaries for React component failures
+- Retry transient AWS errors (TanStack Query handles this)
 
 ## Dependencies
 
-- Prefer well-maintained, minimal dependencies
-- AWS SDK v3 (modular imports, not the monolithic v2)
+- AWS SDK v3 (modular imports)
 - `zod` for validation
 - `uuid` for ID generation
-- `p-limit` for concurrency control
+- TanStack Query for server state
+- Tailwind CSS for styling

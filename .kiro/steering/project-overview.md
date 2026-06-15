@@ -1,5 +1,6 @@
 ---
 inclusion: auto
+description: "Core project architecture, tech stack, S3 structure, and design principles for TruePositive"
 ---
 
 # TruePositive Project Overview

@@ -1,6 +1,7 @@
 ---
 inclusion: fileMatch
 fileMatchPattern: "**/*quicksight*,**/*dashboard*,**/*analytics*,**/*visual*,**/*report*"
+description: "QuickSight dashboard implementation: Glue/Athena pipeline, visualizations, computed metrics"
 ---
 
 # QuickSight Dashboard Standards

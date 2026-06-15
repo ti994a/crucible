@@ -1,6 +1,7 @@
 ---
 inclusion: fileMatch
 fileMatchPattern: "**/*bedrock*,**/*evaluator*,**/*generator*,**/*scorer*,**/models*,**/*converse*"
+description: "Amazon Bedrock Converse API usage, retry patterns, model-specific parameters, and concurrency"
 ---
 
 # Amazon Bedrock Integration Standards
