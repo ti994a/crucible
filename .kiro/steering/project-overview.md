@@ -24,10 +24,9 @@ s3://<bucket>/projects/<project-slug>/
 ├── project.json (metadata + model config + prompts — all in one)
 ├── policies/*.md (each with unique policy_id)
 ├── scenario-batches/
-│   ├── <batch-id>.json
-│   └── <batch-id>.meta.json
+│   └── <batch-id>.json  (wrapper: {"scenarios": [...]})
 ├── judged-scenarios/
-│   └── <batch-id>__<model-id>__<temp>__<params-hash>.json
+│   └── <batch-id>__<model-id>__<temp>__<params-hash>.json  (wrapper: {"scenarios": [...]})
 └── jobs/<job-id>/status.json (progress tracking)
 ```
 

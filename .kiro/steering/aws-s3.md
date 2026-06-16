@@ -64,9 +64,8 @@ await s3.send(new PutObjectCommand({
 |----------|---------|
 | Project config | `projects/<slug>/project.json` |
 | Policy file | `projects/<slug>/policies/<filename>.md` |
-| Scenario batch | `projects/<slug>/scenario-batches/<uuid>.json` |
-| Batch metadata | `projects/<slug>/scenario-batches/<uuid>.meta.json` |
-| Judged scenarios | `projects/<slug>/judged-scenarios/<batch-id>__<model-id>__<temp>__<params-hash>.json` |
+| Scenario batch | `projects/<slug>/scenario-batches/<uuid>.json` (wrapper: `{"scenarios": [...]}`) |
+| Judged scenarios | `projects/<slug>/judged-scenarios/<batch-id>__<model-id>__<temp>__<params-hash>.json` (wrapper: `{"scenarios": [...]}`) |
 | Job status | `projects/<slug>/jobs/<job-id>/status.json` |
 
 ## Project Slug Rules
