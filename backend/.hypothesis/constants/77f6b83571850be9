@@ -1,0 +1,4 @@
+# file: /local/home/jcdimagg/Develop/TruePositive/backend/src/evaluator.py
+# hypothesis_version: 6.151.9
+
+[0.0, 1000, 4096, '```', '```json', 'bedrock-runtime', 'content', 'evaluate', 'failed', 'inferenceConfig', 'inputTokens', 'is-compliant', 'judged-compliant', 'judged-dtm', 'judged-status', 'llm-judge', 'llm-judge-latency-ms', 'llm-judge-params', 'llm-judge-temp', 'maxTokens', 'message', 'messages', 'milliseconds', 'modelId', 'non-compliant-reason', 'output', 'outputTokens', 'role', 'scenario-detail', 'scenario-id', 'success', 'temperature', 'text', 'topP', 'usage', 'user', '{', '}']

@@ -1,0 +1,4 @@
+# file: /local/home/jcdimagg/Develop/TruePositive/backend/src/logging_config.py
+# hypothesis_version: 6.151.9
+
+['aioboto3', 'boto3', 'botocore', 'iso', 'timestamp']

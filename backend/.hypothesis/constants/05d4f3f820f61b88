@@ -1,0 +1,4 @@
+# file: /local/home/jcdimagg/Develop/TruePositive/backend/src/schemas.py
+# hypothesis_version: 6.151.9
+
+['after', 'batchConfigs', 'batchSize', 'compliantRatio', 'createdAt', 'failed', 'generationLlm', 'generationPrompt', 'inferenceParams', 'is-compliant', 'judged-compliant', 'judged-dtm', 'judged-status', 'judgmentLlms', 'judgmentPrompt', 'llm-judge', 'llm-judge-latency-ms', 'llm-judge-params', 'llm-judge-temp', 'modelConfig', 'modelId', 'modelSpecificParams', 'non-compliant-reason', 'policiesPerScenario', 'scenario-detail', 'scenario-id', 'scenarioLength', 'success']

@@ -1,0 +1,4 @@
+# file: /local/home/jcdimagg/Develop/TruePositive/backend/src/s3_client.py
+# hypothesis_version: 6.151.9
+
+['.keep', '/', '/.keep', 'Body', 'Contents', 'Key', 'Listing S3 objects', 'Read policy file', 'Reading JSON from S3', 'Reading text from S3', 'Writing JSON to S3', 'application/json', 'list_objects_v2', 's3', 'utf-8']

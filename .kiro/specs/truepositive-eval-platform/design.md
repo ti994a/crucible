@@ -1065,3 +1065,4 @@ The SPA receives infrastructure details at build time via Vite environment varia
 | `VITE_SECURITY_GROUPS` | `sg-abc123` |
 | `VITE_COGNITO_IDENTITY_POOL_ID` | `us-east-1:xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
 | `VITE_AWS_REGION` | `us-east-1` |
+

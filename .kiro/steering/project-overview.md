@@ -1,13 +1,13 @@
 ---
 inclusion: auto
-description: "Core project architecture, tech stack, S3 structure, and design principles for TruePositive"
+description: "Core project architecture, tech stack, S3 structure, and design principles for Crucible"
 ---
 
-# TruePositive Project Overview
+# Crucible Project Overview
 
 ## What This Project Is
 
-TruePositive is a domain-agnostic LLM evaluation platform built on Amazon Bedrock. It answers: "Which model should I use for my specific compliance/judgment workload?"
+Crucible is a domain-agnostic LLM evaluation platform built on Amazon Bedrock. It answers: "Which model should I use for my specific compliance/judgment workload?"
 
 ## Architecture: Browser SPA + ECS Fargate
 
@@ -56,5 +56,5 @@ s3://<bucket>/projects/<project-slug>/
 
 ## References
 
-- #[[file:.kiro/specs/truepositive-eval-platform/requirements.md]]
-- #[[file:.kiro/specs/truepositive-eval-platform/design.md]]
+- #[[file:.kiro/specs/crucible-eval-platform/requirements.md]]
+- #[[file:.kiro/specs/crucible-eval-platform/design.md]]

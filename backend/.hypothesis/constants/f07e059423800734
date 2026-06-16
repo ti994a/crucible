@@ -1,0 +1,4 @@
+# file: /local/home/jcdimagg/Develop/TruePositive/backend/src/bedrock_client.py
+# hypothesis_version: 6.151.9
+
+[4096, '```', '```json', 'bedrock-runtime', 'content', 'inferenceConfig', 'maxTokens', 'max_tokens', 'message', 'messages', 'modelId', 'output', 'role', 'temperature', 'text', 'topP', 'top_p', 'user']

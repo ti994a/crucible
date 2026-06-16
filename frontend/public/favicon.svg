@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Crucible vessel - simplified for small sizes -->
+  <path
+    d="M8 10 L6 24 C6 27 10 29 16 29 C22 29 26 27 26 24 L24 10"
+    stroke="#1E293B"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <!-- Rim -->
+  <ellipse cx="16" cy="10" rx="8" ry="3" stroke="#1E293B" stroke-width="2" fill="none"/>
+  <!-- Inner glow -->
+  <ellipse cx="16" cy="10" rx="6" ry="2" fill="#D97706" opacity="0.4"/>
+  <!-- Rising spark -->
+  <circle cx="16" cy="4" r="1.5" fill="#F59E0B"/>
+</svg>

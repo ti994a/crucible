@@ -1,0 +1,4 @@
+# file: /local/home/jcdimagg/Develop/TruePositive/backend/src/progress.py
+# hypothesis_version: 6.151.9
+
+[5.0, ',', ':', 'Job failed', 'application/json', 'completed', 'completedScenarios', 'elapsedSeconds', 'error', 'failed', 'failedScenarios', 'jobId', 'jobType', 'modelId', 'models', 'projectSlug', 'running', 's3', 'seconds', 'startedAt', 'status', 'total', 'totalScenarios', 'utf-8']

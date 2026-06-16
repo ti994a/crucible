@@ -114,7 +114,7 @@ from hypothesis import given, strategies as st
     judged_compliant=st.booleans(),
 )
 def test_correctness_is_equality(is_compliant, judged_compliant):
-    """Feature: truepositive-eval-platform, Property 12: Binary correctness scoring"""
+    """Feature: crucible-eval-platform, Property 12: Binary correctness scoring"""
     result = score_correctness(judged_compliant, is_compliant)
     assert result == (judged_compliant == is_compliant)
 ```

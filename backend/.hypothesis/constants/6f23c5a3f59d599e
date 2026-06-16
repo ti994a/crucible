@@ -1,0 +1,4 @@
+# file: /local/home/jcdimagg/Develop/TruePositive/backend/src/entrypoint.py
+# hypothesis_version: 6.151.9
+
+['BATCH_ID', 'JOB_ID', 'JOB_TYPE', 'Job started', 'PROJECT_SLUG', 'S3_BUCKET', 'Unknown JOB_TYPE', '__main__', 'evaluate', 'generate']

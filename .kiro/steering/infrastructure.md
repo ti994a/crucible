@@ -54,7 +54,7 @@ const taskDef = new ecs.FargateTaskDefinition(this, "EvalTask", {
 
 taskDef.addContainer("eval", {
   image: ecs.ContainerImage.fromEcrRepository(repo),
-  logging: ecs.LogDrivers.awsLogs({ streamPrefix: "truepositive" }),
+  logging: ecs.LogDrivers.awsLogs({ streamPrefix: "crucible" }),
   environment: {
     S3_BUCKET: bucket.bucketName,
     AWS_REGION: Stack.of(this).region,
@@ -83,8 +83,8 @@ The browser triggers Fargate tasks by calling ECS RunTask directly:
 import { ECSClient, RunTaskCommand } from "@aws-sdk/client-ecs";
 
 await ecs.send(new RunTaskCommand({
-  cluster: "truepositive",
-  taskDefinition: "truepositive-eval",
+  cluster: "crucible",
+  taskDefinition: "crucible-eval",
   launchType: "FARGATE",
   networkConfiguration: { awsvpcConfiguration: { subnets: [...], assignPublicIp: "ENABLED" } },
   overrides: {

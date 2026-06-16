@@ -1,0 +1,4 @@
+# file: /local/home/jcdimagg/Develop/TruePositive/backend/src/retry.py
+# hypothesis_version: 6.151.9
+
+[1.0, 2.0, 4.0, 400, 429, 500, 600, 'Code', 'ConnectTimeoutError', 'Error', 'HTTPStatusCode', 'ReadTimeoutError', 'RequestLimitExceeded', 'ResponseMetadata', 'Throttling', 'ThrottlingException', 'failed', 'judged-compliant', 'judged-status', 'non_retryable', 'retryable', 'timed out', 'timeout']

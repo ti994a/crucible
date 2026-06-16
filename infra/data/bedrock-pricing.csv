@@ -1,0 +1,8 @@
+model_id,model_name,input_price_per_1k_tokens,output_price_per_1k_tokens,effective_date
+anthropic.claude-3-sonnet-20240229-v1:0,Claude 3 Sonnet,0.003,0.015,2024-06-01
+anthropic.claude-3-haiku-20240307-v1:0,Claude 3 Haiku,0.00025,0.00125,2024-06-01
+anthropic.claude-3-5-sonnet-20241022-v2:0,Claude 3.5 Sonnet v2,0.003,0.015,2024-10-22
+anthropic.claude-3-5-haiku-20241022-v1:0,Claude 3.5 Haiku,0.0008,0.004,2024-10-22
+amazon.nova-pro-v1:0,Amazon Nova Pro,0.0008,0.0032,2024-12-01
+amazon.nova-lite-v1:0,Amazon Nova Lite,0.00006,0.00024,2024-12-01
+amazon.nova-micro-v1:0,Amazon Nova Micro,0.000035,0.00014,2024-12-01
