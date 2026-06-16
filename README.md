@@ -429,7 +429,7 @@ cd frontend && npx vitest --run src/lib/__tests__/*.property.test.ts
 | QuickSight | $18/user/month | $18/user/month |
 | **Total** | **~$72/month** | **~$548/month** |
 
-The platform easily pays for itself if it prevents even a suboptimal model selection.
+The platform easily pays for itself if it prevents a suboptimal model selection.
 
 ---
 
