@@ -1,6 +1,4 @@
-# Crucible
-
-**Domain-specific LLM evaluation platform built on Amazon Bedrock.**
+![Crucible Banner](crucible.png)
 
 |  |  |
 |-------|-------|
