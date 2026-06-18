@@ -18,7 +18,7 @@ Crucible takes any structured policy/requirements catalog as input, generates co
 
 **Which LLM should I use for my specific compliance/judgment workload?**
 
-Organizations deploying LLMs for structured judgment tasks (compliance review, policy auditing, medical coding, contract analysis) have no reliable way to answer this question. Generic benchmarks (MMLU, HellaSwag, HumanEval) measure general reasoning — they do not predict how a model performs when judging whether a clinical note is correctly coded, whether a federal contract clause satisfies FAR requirements, or whether a technical policy set is NIST-compliant.
+Organizations deploying LLMs for structured judgment tasks (compliance review, policy auditing, medical coding, contract analysis) have no reliable way to answer this question. Generic benchmarks (MMLU, HellaSwag, HumanEval) measure general reasoning — they have limited prediction power on  how a model performs in a very specific domain - such as clinical note ICD coding, whether a federal contract clause satisfies FAR requirements, or if a given technical policy set is NIST-compliant.
 
 The consequences of choosing a suboptimal model:
 - **Over-spending**: Using an expensive model when a cheaper model achieves similar or improved accuracy/latency for the workload
