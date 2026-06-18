@@ -10,7 +10,7 @@
 
 ## Executive Summary
 
-Every organization deploying LLMs for structured judgment tasks faces the same unsolved problem: *which model should I use for my specific workload?* Generic benchmarks measure general reasoning — they do not predict how a model performs when judging whether a clinical note is correctly coded, whether a federal contract clause satisfies FAR requirements, or whether a corporate sustainability report meets GRI disclosure standards.
+Every organization deploying LLMs for structured judgment tasks faces the same unsolved problem: *which model should I use for my specific workload?* Generic benchmarks measure general reasoning — they do not predict how a model performs, for example, when judging whether a clinical note is correctly coded, whether a federal contract clause satisfies FAR requirements, or if a given technical policy set is NIST-compliant.
 
 Crucible takes any structured policy/requirements catalog as input, generates complexity-stratified evaluation scenarios with embedded ground truth labels using the LLM-as-a-Judge methodology, runs them against any combination of Bedrock models, and produces data-driven cost/accuracy/latency analytics — enabling teams to make empirically grounded model selection decisions.
 
